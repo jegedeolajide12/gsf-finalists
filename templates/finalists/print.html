@@ -1,0 +1,26 @@
+{% extends '_base.html' %}
+{% load static %}
+{% block content %}
+    {% if finalists %}
+        <div class="qr-grid">
+            {% for finalist in finalists %}
+                {% if finalist.qr_code %}
+                    <div class="qr-card">
+                        <img src="{{ finalist.qr_code.url }}" alt="QR Code for {{ finalist.name }}">
+                        <div class="name">{{ finalist.name }}</div>
+                        <div class="unit">GSFFUTA Publicity Unit</div>
+                        <button class="print-single-btn" onclick="printSingle(this)">🖨️ Print This QR</button>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-qr">
+            No finalists found. Please add some in the admin.
+        </div>
+    {% endif %}
+    {% block extra_js %}
+        <script src="{% static 'js/print.js' %}"></script>
+    {% endblock %}
+{% endblock %}
+

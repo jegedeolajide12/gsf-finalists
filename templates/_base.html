@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | GSFFUTA Publicity Unit</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <img
+            src="{% static 'images/gsf-logo.png' %}"
+            alt="GSF Logo"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <span class="brand-title" style="font-weight: 700"
+              >GSFFUTA Publicity Unit</span
+            >
+            <span class="brand-subtitle">Finalist Dashboard</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="{% url 'dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <span class="link-icon">📊</span> Dashboard
+          </a>
+          <a href="{% url 'print_qr_codes' %}" class="sidebar-link {% if request.resolver_match.url_name == 'print_qr_codes' %}active{% endif %}">
+            <span class="link-icon">🖨️</span> Print QR Codes
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          {% if user.is_authenticated %}
+          <div class="user-menu">
+            <div class="user-avatar">{{ user.username|slice:":1" }}</div>
+            <div class="user-info">
+              <span class="welcome-text">Hi, {{ user.username }}</span>
+            </div>
+            <form
+              method="post"
+              action="{% url 'account_logout' %}"
+              class="logout-form"
+            >
+              {% csrf_token %}
+              <button type="submit" class="btn-logout">Logout</button>
+            </form>
+          </div>
+          {% else %}
+          <a href="{% url 'account_login' %}" class="sidebar-link">Login</a>
+          {% endif %}
+        </div>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div class="overlay" id="overlay"></div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+          <img
+            src="{% static 'images/gsf-logo.png' %}"
+            alt="GSF Logo"
+            class="brand-logo"
+          />
+
+          <span class="mobile-brand" style="font-weight: 700"
+            >GSFFUTA Publicity Unit</span
+          >
+          <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+            ☰
+          </button>
+        </header>
+        <div class="container">
+          {% block content %} {% endblock content %}
+        </div>
+      </div>
+    </div>
+
+    
+  </body>
+</html>

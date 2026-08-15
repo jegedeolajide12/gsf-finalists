@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ finalist.name }} | GSFFUTA Publicity Unit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #4834d4;
+            --accent: #00cec9;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --shadow: 0 15px 40px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            max-width: 900px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .unit-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 15px 0 20px;
+            border-radius: 2px;
+        }
+
+        /* Float wrapper for image + text */
+        .bio-wrapper {
+            margin-top: 10px;
+        }
+
+        .profile-image {
+            width: 280px;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 5px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            background: #fff;
+            float: left;
+            margin: 0 30px 20px 0;
+        }
+
+        .fallback-avatar {
+            width: 280px;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6c5ce7, #00cec9);
+            color: white;
+            font-size: 5rem;
+            font-weight: bold;
+            border: 5px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            float: left;
+            margin: 0 30px 20px 0;
+        }
+
+        .profile-bio {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .thank-you {
+            display: inline-block;
+            background: #f0edff;
+            color: var(--primary-dark);
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            clear: left; /* ensures it starts below the floated image if text is short */
+        }
+
+        .qr-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            clear: both;
+        }
+
+        .qr-code {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .qr-caption {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Clearfix for float */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 25px;
+            }
+            .profile-image,
+            .fallback-avatar {
+                float: none;
+                margin: 0 auto 20px;
+                display: block;
+            }
+            .profile-name {
+                font-size: 2rem;
+            }
+            .card-header {
+                padding: 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .profile-image,
+            .fallback-avatar {
+                float: none;
+                display: block;
+                margin: 0 auto 20px;
+                width: 100%;               /* Make it fill the container width */
+                max-width: 400px;          /* Optionally cap the max width */
+            }
+            /* ... other mobile styles ... */
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-card">
+        <div class="card-header">
+            <h2>GSFFUTA Publicity Unit</h2>
+            <p>Honoring our finalists who did the lord's work</p>
+        </div>
+
+        <div class="content">
+            <div class="unit-label">Finalist</div>
+            <h1 class="profile-name">{{ finalist.name|title }}</h1>
+            <div class="profile-title">GSFFUTA Publicity Unit</div>
+            <div class="divider"></div>
+
+            <div class="bio-wrapper clearfix">
+                {% if finalist.photo %}
+                    <img src="{{ finalist.photo.url }}" alt="{{ finalist.name }}" class="profile-image">
+                {% else %}
+                    <div class="fallback-avatar">
+                        {{ finalist.name|slice:":1" }}
+                    </div>
+                {% endif %}
+
+                <p class="profile-bio">
+                    {% if finalist.bio %}
+                        {{ finalist.bio }}
+                    {% else %}
+                        This finalist has not provided a bio yet.
+                    {% endif %}
+                </p>
+
+                <div class="thank-you">
+                    🙏 With gratitude, we thank you for your service!
+                </div>
+            </div>
+
+            {% if finalist.qr_code %}
+                <div class="qr-section">
+                    <img src="{{ finalist.qr_code.url }}" alt="QR Code" class="qr-code">
+                    <div class="qr-caption">
+                        Scan to share this page
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
